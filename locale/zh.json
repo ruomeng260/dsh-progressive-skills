@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "按需工具门控与大技能章节读取",
+    "description": "首轮隐藏重型工具组并按需通过 tool_search 激活；为大型 skill 提供检索、按章节切片与资源列举读取；为无原生 skill 入口的预设兜底发布核心守护技能。",
+    "detail": "docs/DETAIL.md"
+  }
+}

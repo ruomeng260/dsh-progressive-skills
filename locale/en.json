@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "On-demand tool gating & large-skill reading",
+    "description": "Hide heavy tool groups on step 0 and activate them via tool_search; provide search, section slicing, and resource reading for large skills; keep minimal fallback core skills for presets without native skill access.",
+    "detail": "docs/DETAIL.md"
+  }
+}

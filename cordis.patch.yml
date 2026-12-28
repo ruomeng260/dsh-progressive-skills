@@ -1,0 +1,22 @@
+- insert:
+    - id: progressive-skills
+      name: 'dsh-progressive-skills'
+      inject: [ agents, tools, skills, workingDirectory, dshHomePath ]
+      config:
+        # Optional allowlist of user skills published only when a preset lacks
+        # a default-roots filesystem skill provider or native skill tool.
+        # Example: [ my-guard-skill, my-workflow-skill ]
+        globalSkills: []
+        groups:
+          - name: univer-office
+            hint: 读写 .univer 文档、表格、演示、数据库、看板，导入导出 Office 文件
+            prefixes: [ univer_ ]
+          - name: firmware
+            hint: STM32 与 ESP32 固件工程创建、.ioc 配置、代码修补、编译、烧录、调试与串口观测
+            prefixes: [ stm32_, esp32_, firmware_ ]
+          - name: task-board
+            hint: 任务看板，创建和查询任务、更新状态、定时执行、管理依赖
+            prefixes: [ task_board_ ]
+          - name: office-mcp
+            hint: 通过本地 Word / PowerPoint MCP 服务交互式编辑文档与演示文稿
+            prefixes: [ mcp__powerpoint__, mcp__pptcom__, mcp__pptnet__, mcp__word__ ]

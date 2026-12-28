@@ -1,0 +1,54 @@
+{
+  "name": "dsh-progressive-skills",
+  "version": "2.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "On-demand tool-group gating (tool_search) and section/resource progressive reading for large skills in DeepSeek Harness.",
+  "author": "ruomeng260",
+  "homepage": "https://github.com/ruomeng260/dsh-progressive-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruomeng260/dsh-progressive-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ruomeng260/dsh-progressive-skills/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "tool-search",
+    "progressive-skills"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "locale/*.json",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1 <0.5.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-scope": "*",
+    "@deepseek-ai/dsh-skill-filesystem": "*",
+    "@deepseek-ai/dsh-tool-skill": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  }
+}

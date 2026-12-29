@@ -50,6 +50,21 @@ dsh plugin --profile desktop add link:<REPO_DIR>
 
 详细说明见 [docs/DETAIL.md](./docs/DETAIL.md)。
 
+## 实测效果（Measured Schema Reduction）
+
+基于真实 `DSH 0.4.0-alpha.1` 会话首轮 `request/header` 的工具 schema 序列化字节数采样（按 `bytes / 4` 估算 token，启用前该会话未挂载 `univer-office` 与 `firmware`，实际同时挂载四组时节省更多）：
+
+| 指标 | 启用前 | 启用后（默认分组） | 变化 |
+| --- | --- | --- | --- |
+| 首轮可见工具数 | `258` | `117`（隐藏 `145`，新增 `4`） | **-141（-54.7%）** |
+| 首轮 schema 序列化体积 | `532,765 bytes` | `261,267 bytes` | **-271,498 bytes（-51.0%）** |
+| 估算首轮 schema token | `~133.2k` | `~65.3k` | **~-67.9k tokens** |
+
+分组明细（实测 JSON 字节数）：
+- `task-board`（`task_board_*`）：`17` 个工具 / `26,422 bytes`
+- `office-mcp`（`mcp__powerpoint__*` / `mcp__pptcom__*` / `mcp__pptnet__*` / `mcp__word__*`）：`128` 个工具 / `247,726 bytes`
+- 插件自身开销（`projectToolSchema` 实测）：`tool_search` (`1,047 B`) + `skill_search` (`492 B`) + `skill_load` (`586 B`) + `skill_resource` (`525 B`) = **`2,650 bytes`**
+
 ## 测试
 
 ```powershell
